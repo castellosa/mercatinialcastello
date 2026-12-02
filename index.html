@@ -310,6 +310,7 @@ button.glass { font: inherit; border: 0; appearance: none; -webkit-appearance: n
 .hrs b { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1; color: var(--fg); }
 .soon { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); }
 .soon .spin { width: 15px; height: 15px; }
+@media (max-width: 340px) { .soon { font-size: 0.7rem; letter-spacing: 0.02em; } }
 .sk { display: flex; align-items: center; gap: 12px; padding: 7px 0; }
 .sk b, .sk span {
   display: block; height: 14px; border-radius: 7px;
@@ -330,6 +331,28 @@ button.glass { font: inherit; border: 0; appearance: none; -webkit-appearance: n
 .expo li.ph .lg { background: linear-gradient(90deg, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.1) 75%); background-size: 300% 100%; animation: shimmer 1.8s linear infinite; box-shadow: none; }
 .expo li.ph .tx span { display: block; height: 13px; margin-block: 6px; border-radius: 7px; max-width: var(--w, 100%); background: linear-gradient(90deg, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.1) 75%); background-size: 300% 100%; animation: shimmer 1.8s linear infinite; }
 .expo + .soon { margin-top: 2px; }
+.glass.sq.wide { grid-column: 1 / -1; }
+.press { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; align-self: stretch; }
+.press li { min-width: 0; }
+.press a { display: flex; flex-direction: column; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.press .dot { box-sizing: border-box; position: relative; display: grid; place-items: center; width: 100%; max-width: 104px; aspect-ratio: 1; padding: 8px; border-radius: 50%; text-align: center; font-family: var(--display); text-transform: uppercase; font-size: 0.88rem; line-height: 1.05; letter-spacing: 0.02em; overflow-wrap: break-word; hyphens: none; background: linear-gradient(160deg, rgba(255,255,255,0.26), rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.38); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 10px 20px -10px rgba(58,0,0,0.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform 0.2s ease; }
+.press .dot::after { content: ""; position: absolute; top: 2px; right: 2px; width: 24px; height: 24px; border-radius: 50%; box-shadow: 0 3px 8px -2px rgba(58,0,0,0.6); background: #ffbd59 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239f1c1c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16L16 8M10 8h6v6'/%3E%3C/svg%3E") center / 70% no-repeat; }
+.press a:active .dot { transform: scale(0.96); }
+.press a:active .ttl { text-decoration-color: var(--hi); }
+.lead-hint { margin: 14px 0 0; text-align: left; font-size: 0.82rem; color: var(--muted); }
+.press .ttl { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-width: 100%; text-align: center; font-size: 0.78rem; font-weight: 500; line-height: 1.3; color: var(--hi); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: rgba(255,189,89,0.55); }
+.press li.ph { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.press li.ph .dot { background: linear-gradient(90deg, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.1) 75%); background-size: 300% 100%; animation: shimmer 1.8s linear infinite; border: 0; box-shadow: none; }
+.press li.ph .dot::after { display: none; }
+.press li.ph .ttl { display: block; width: 70%; height: 11px; border-radius: 6px; background: rgba(255,255,255,0.14); }
+
+.press li:not(.ph) { animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+.press li:not(.ph) .dot { animation: bob 4.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.7s); }
+.press .dot::after { animation: ibtn-pulse 2.4s ease-out infinite; animation-delay: calc(var(--i, 0) * 0.25s); }
+.press a { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.press a:focus-visible { outline: 2px solid var(--hi); outline-offset: 4px; border-radius: 16px; }
+@media (hover: hover) { .press a:hover .dot { transform: scale(1.06); } .press a:hover .ttl { text-decoration-color: var(--hi); } }
+@media (max-width: 340px) { .press { gap: 14px 8px; } .press .dot { font-size: 0.78rem; padding: 5px; } }
 .expo .n { display: block; font-family: var(--display); text-transform: uppercase; font-size: 1.2rem; letter-spacing: 0.03em; line-height: 1.1; overflow-wrap: anywhere; }
 .expo .s { display: block; margin-top: 4px; font-size: 0.78rem; font-weight: 500; line-height: 1.25; color: var(--hi); }
 .expo .v { display: block; margin-top: 6px; font-size: 0.84rem; line-height: 1.4; color: var(--muted); }
@@ -338,7 +361,8 @@ button.glass { font: inherit; border: 0; appearance: none; -webkit-appearance: n
 .fact { padding: 14px 8px 12px; text-align: center; min-width: 0; }
 .fact b { display: block; font-family: var(--display); font-weight: 400; text-transform: uppercase; color: var(--hi); font-size: clamp(1.15rem, 5.6vw, 1.5rem); line-height: 1.05; }
 .fact span { display: block; margin-top: 6px; font-size: 0.72rem; line-height: 1.3; color: var(--muted); }
-.cta { width: 100%; }
+.cta { width: 100%; text-align: left; }
+.pop-in p a { color: var(--hi); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .or { align-self: center; margin: 0; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 
 .stats { padding: 2px 18px; }
@@ -352,11 +376,11 @@ button.glass { font: inherit; border: 0; appearance: none; -webkit-appearance: n
 .nm { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.3; align-self: start; }
 .nm small { display: block; margin-top: 2px; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.03em; text-transform: none; color: var(--hi); }
 
-@media (max-height: 720px) { .glass.sq .sub { display: none; } nav .glass:not(.sq) { min-height: 62px; } }
+@media (max-height: 720px) { .glass.sq .sub { display: none; } nav .glass:not(.sq) { min-height: 58px; } .glass.sq { min-height: 46px; padding-block: 6px; } }
 @media (max-height: 600px) { .sub { display: none; } .logo { height: 34px; } .free { font-size: 1.05rem; line-height: 1.1; padding-block: 0; } footer { line-height: 1.3; } .info { gap: 2px; } .glass { min-height: 48px; } nav .glass:not(.sq) { min-height: 50px; } footer { row-gap: 10px; } }
 @media (prefers-reduced-motion: reduce) {
   .ibtn::before, .ibtn svg { animation: none; }
-  .st i, .glass::after, .rise, .glass.rise, .go svg, .go::after, .spin, .dots i, .sk b, .sk span, .expo li.ph .lg, .expo li.ph .tx span { animation: none; }
+  .st i, .glass::after, .rise, .glass.rise, .go svg, .go::after, .spin, .dots i, .sk b, .sk span, .expo li.ph .lg, .expo li.ph .tx span, .press li.ph .dot, .press li:not(.ph), .press li:not(.ph) .dot, .press .dot::after { animation: none; }
   .sheet, .glass, .go, .pop, .pop-in { transition: none; }
 }
 </style>
@@ -392,6 +416,10 @@ button.glass { font: inherit; border: 0; appearance: none; -webkit-appearance: n
       <span class="txt"><span class="lbl">Mercatini 2025</span></span>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
+    <a class="glass sq wide rise" style="--i:7" href="#rassegna-stampa">
+      <span class="txt"><span class="lbl">Rassegna stampa</span></span>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
   </nav>
 
   <footer>
@@ -417,7 +445,6 @@ button.glass { font: inherit; border: 0; appearance: none; -webkit-appearance: n
     <a class="glass back" href="#"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><span class="lbl">Indietro</span></a>
     <h2 id="t-programma">Programma</h2>
     <p class="date"><span class="mini"></span>5 &amp; 6 dicembre<span class="mini"></span></p>
-    <p class="lead">Nei prossimi giorni usciranno sempre più dettagli.</p>
     <div class="days">
       <div class="day"><h3>Sabato 5 dicembre</h3>
         <p class="hrs"><span>Apertura<b>10:00</b></span><span>Chiusura<b>20:00</b></span></p>
@@ -428,7 +455,7 @@ button.glass { font: inherit; border: 0; appearance: none; -webkit-appearance: n
         <div class="ev"><span class="t">16:30</span><span class="e">Accensione luminarie</span></div>
         <div class="sk" aria-hidden="true"><b></b><span style="--w:84%"></span></div>
         <div class="sk" aria-hidden="true"><b></b><span style="--w:62%"></span></div>
-        <p class="soon"><span class="spin" aria-hidden="true"></span>Altri appuntamenti in arrivo</p>
+        <p class="soon"><span class="spin" aria-hidden="true"></span><span>Eventuali novità saranno aggiunte qui.<br>Salva il link per restare aggiornato.</span></p>
       </div>
       <div class="day"><h3>Domenica 6 dicembre</h3>
         <p class="hrs"><span>Apertura<b>10:00</b></span><span>Chiusura<b>20:00</b></span></p>
@@ -438,7 +465,7 @@ button.glass { font: inherit; border: 0; appearance: none; -webkit-appearance: n
         <div class="ev"><span class="t">16:30</span><span class="e">Arrivo di Babbo Natale al&nbsp;Castello</span></div>
         <div class="sk" aria-hidden="true"><b></b><span style="--w:72%"></span></div>
         <div class="sk" aria-hidden="true"><b></b><span style="--w:90%"></span></div>
-        <p class="soon"><span class="spin" aria-hidden="true"></span>Altri appuntamenti in arrivo</p>
+        <p class="soon"><span class="spin" aria-hidden="true"></span><span>Eventuali novità saranno aggiunte qui.<br>Salva il link per restare aggiornato.</span></p>
       </div>
     </div>
     <p class="lead">Dalla mattina alla sera il castello vivrà in tutti i suoi spazi, con:</p>
@@ -511,6 +538,22 @@ button.glass { font: inherit; border: 0; appearance: none; -webkit-appearance: n
         <span class="tx"><span class="n">Piccola bottega del vintage, giocattoli, modernariato</span><span class="s">Dare nuova vita agli oggetti dimenticati.</span><span class="v">Giocattoli, videoregistratori, televisori, cassette VHS, giochi per PC e PlayStation</span><span class="d">5 &amp; 6 dicembre</span></span>
       </li>
       <li>
+        <span class="lg mono" aria-hidden="true">L</span>
+        <span class="tx"><span class="n">Le Mani Di Fata</span><span class="s">Le Mani Di Fata nasce dalla passione per la cucina e dall'amore per le cose fatte a mano. Ogni creazione racchiude il calore della tradizione, un pizzico di fantasia e tutta la genuinità dei sapori di casa. Piccole delizie realizzate con il cuore, per regalare momenti di dolcezza e felicità.</span><span class="v">Biscotti artigianali, dolci fatti in casa, golosità e specialità dolci e salate, preparate a mano con cura, passione e ingredienti selezionati</span><span class="d">5 &amp; 6 dicembre</span></span>
+      </li>
+      <li>
+        <span class="lg mono" aria-hidden="true">C</span>
+        <span class="tx"><span class="n">CianfrusaglieDuSud</span><span class="s">Unisce design digitale e cura artigianale per trasformare un filo di materiale in piccole magie natalizie. Ogni creazione è stampata in 3D con passione, pensata per portare un tocco originale, moderno e sostenibile sotto l'albero.</span><span class="v">Decorazioni, addobbi e idee regalo natalizie realizzate con stampa 3D</span><span class="d">5 &amp; 6 dicembre</span></span>
+      </li>
+      <li>
+        <span class="lg mono" aria-hidden="true">S</span>
+        <span class="tx"><span class="n">Sferette</span><span class="s">Un tocco speciale per l'albero o un regalo da ricordare.</span><span class="v">Palline di Natale realizzate a mano, con cura e fantasia</span><span class="d">5 dicembre</span></span>
+      </li>
+      <li>
+        <span class="lg mono" aria-hidden="true">P</span>
+        <span class="tx"><span class="n">Parrocchia Santa Maria della Neve e San Mario Martire, Sangineto</span><span class="s">Bontà da gustare, regalare e condividere.</span><span class="v">Dolcezze di Natale fatte per scaldare le feste</span><span class="d">5 &amp; 6 dicembre</span></span>
+      </li>
+      <li>
         <span class="lg mono" aria-hidden="true">P</span>
         <span class="tx"><span class="n">Pensieri Preziosi</span><span class="v">Bijoux e accessori</span><span class="d">5 &amp; 6 dicembre</span></span>
       </li>
@@ -534,9 +577,9 @@ button.glass { font: inherit; border: 0; appearance: none; -webkit-appearance: n
         <span class="lg mono" aria-hidden="true">B</span>
         <span class="tx"><span class="n">Bice</span><span class="v">Accessori</span><span class="d">5 &amp; 6 dicembre</span></span>
       </li>
-      <li class="ph" aria-hidden="true"><span class="lg"></span><span class="tx"><span style="--w:55%"></span><span style="--w:90%"></span></span></li>.
+      <li class="ph" aria-hidden="true"><span class="lg"></span><span class="tx"><span style="--w:55%"></span><span style="--w:90%"></span></span></li>
     </ul>
-    <p class="soon"><span class="spin" aria-hidden="true"></span>Altri espositori in arrivo</p>
+    <p class="soon"><span class="spin" aria-hidden="true"></span>Aggiornamento live degli espositori</p>
   </div>
 </section>
 <section class="sheet" id="esponi" role="dialog" aria-modal="true" aria-labelledby="t-esponi">
@@ -544,29 +587,35 @@ button.glass { font: inherit; border: 0; appearance: none; -webkit-appearance: n
     <a class="glass back" href="#"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><span class="lbl">Indietro</span></a>
     <h2 id="t-esponi">Esponi anche tu!</h2>
     <p class="date"><span class="mini"></span>Artigiani e piccole imprese<span class="mini"></span></p>
-    <p class="lead">Ad ogni espositore verrà fornito un chiosco con piano d'appoggio di almeno 100 x 60 cm, dotato di corrente elettrica e illuminazione.</p>
+    <p class="lead">Ad ogni espositore verrà fornito un chiosco con piano d'appoggio di circa 100 x 60 cm, dotato di corrente elettrica e illuminazione.</p>
     <div class="facts">
-      <div class="fact"><b>100×60</b><span>cm, misura minima del piano</span></div>
+      <div class="fact"><b>100×60</b><span>cm, misura indicativa del piano</span></div>
       <div class="fact"><b>Incluse</b><span>corrente elettrica e luce</span></div>
     </div>
     <ul class="list">
       <li>In base alle adesioni definiamo spazi e disposizione degli stand.</li>
-      <li>Ogni espositore che aderisce, artigiano o piccola impresa, verrà presentato sui canali social del Castello e nei comunicati stampa dell'evento.</li>
-      <li>Ti contattiamo noi per tutti i dettagli.</li>
+      <li>Ogni espositore che aderisce, artigiano o piccola impresa, verrà presentato sui canali social del Castello.</li>
       <li>La partecipazione prevede un contributo di soli €20 a copertura dei costi di servizio.</li>
       <li>Se hai bisogno di più spazio o di specifiche tecniche per il tuo banchetto, puoi segnalarcelo: verificheremo la fattibilità e cercheremo la migliore soluzione per la tua esposizione.</li>
     </ul>
     <h3 class="sub-h">Come aderire</h3>
-    <a class="glass cta" href="https://docs.google.com/forms/d/e/1FAIpQLScAnXQ8LqvO5rSgS6ZbOHyPafLYo-oH7brYdViDeC_WSSvLiw/viewform" target="_blank" rel="noopener">
+    <button class="glass cta" type="button" data-pop="pop-modulo" aria-haspopup="dialog">
       <span class="txt"><span class="lbl">Compila il modulo</span><span class="sub">Con le tue info</span></span>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-    </a>
-    <p class="or">oppure</p>
-    <a class="glass cta" href="mailto:info@castellosangineto.com?subject=Esposizione%20Mercatini%20di%20Natale%202026">
-      <span class="txt"><span class="lbl">Scrivici</span><span class="sub">info@castellosangineto.com</span></span>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
-    </a>
-    <p class="note">Nella mail indica un recapito telefonico e cosa vorresti esporre.</p>
+    </button>
+  </div>
+</section>
+<section class="sheet" id="rassegna-stampa" role="dialog" aria-modal="true" aria-labelledby="t-stampa">
+  <div class="sheet-in">
+    <a class="glass back" href="#"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><span class="lbl">Indietro</span></a>
+    <h2 id="t-stampa">Rassegna stampa</h2>
+    <p class="date"><span class="mini"></span>Parlano di noi<span class="mini"></span></p>
+    <!-- COME AGGIUNGERE UN ARTICOLO: copia questo blocco e incollalo dentro <ul class="press">, sopra i pallini grigi
+      <li><a href="LINK" target="_blank" rel="noopener"><span class="dot">Testata</span><span class="ttl">Titolo dell'articolo</span></a></li>
+    -->
+    <p class="lead-hint">Tocca un pallino per leggere l'articolo.</p>
+    <ul class="press"><li style="--i:1"><a href="https://www.cosenzaduepuntozero.it/a-sangineto-tornano-i-mercatini-di-natale-al-castello-del-principe/" target="_blank" rel="noopener"><span class="dot">Cosenza 2.0</span><span class="ttl">“Tornano i Mercatini di Natale”</span></a></li><li style="--i:2"><a href="https://amp.cosenzachannel.it/amp/eventi/a-sangineto-tornano-i-mercatini-di-natale-al-castello-del-principe-nsct9c82" target="_blank" rel="noopener"><span class="dot">Cosenza Channel</span><span class="ttl">“Tornano i Mercatini di Natale”</span></a></li><li style="--i:3"><a href="https://www.lanuovacalabria.it/a-sangineto-tornano-i-mercatini-di-natale-al-castello-del-principe" target="_blank" rel="noopener"><span class="dot">La Nuova Calabria</span><span class="ttl">“Tornano i Mercatini di Natale”</span></a></li><li style="--i:4"><a href="https://www.inrivieradeicedri.it/eventi-riviera-dei-cedri/sangineto/mercatini-di-natale.html" target="_blank" rel="noopener"><span class="dot">Riviera dei Cedri</span><span class="ttl">“Mercatini di Natale a Sangineto”</span></a></li><li style="--i:5"><a href="https://calastay.com/eventi/mercatini-di-natale-sangineto-2026/" target="_blank" rel="noopener"><span class="dot">Calastay</span><span class="ttl">“Mercatini di Natale 2026 a Sangineto”</span></a></li><li style="--i:6"><a href="https://www.cosenzapost.it/sangineto-il-5-e-6-dicembre-tornano-i-mercatini-di-natale-al-castello-del-principe-con-ingresso-gratuito/" target="_blank" rel="noopener"><span class="dot">Cosenza Post</span><span class="ttl">“Il 5 e 6 dicembre, ingresso gratuito”</span></a></li><li style="--i:7"><a href="https://www.telediamante.it/sangineto-tornano-i-mercatini-di-natale-al-castello-del-principe/" target="_blank" rel="noopener"><span class="dot">Telediamante</span><span class="ttl">“Tornano i Mercatini di Natale”</span></a></li><li style="--i:8"><a href="https://www.tenonline.tv/news/eventi/sangineto-5-e-6-dicembre-ii-edizione-mercatini-di-natale-al-castello-del-principe/" target="_blank" rel="noopener"><span class="dot">TEN TV</span><span class="ttl">“II edizione dei Mercatini di Natale”</span></a></li><li class="ph" style="--i:9" aria-hidden="true"><span class="dot"></span><span class="ttl"></span></li></ul>
+    <p class="soon"><span class="spin" aria-hidden="true"></span>Gli articoli vengono aggiunti man mano</p>
   </div>
 </section>
 <section class="sheet" id="mercatini-2025" role="dialog" aria-modal="true" aria-labelledby="t-2025">
@@ -623,6 +672,16 @@ button.glass { font: inherit; border: 0; appearance: none; -webkit-appearance: n
     <button class="glass back" type="button" data-close><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="lbl">Chiudi</span></button>
     <h3 id="t-desideri">Muro dei Desideri</h3>
     <p>Ogni desiderio ha bisogno di un posto dove stare.</p>
+  </div>
+</div>
+
+<div class="pop" id="pop-modulo" role="dialog" aria-modal="true" aria-labelledby="t-modulo">
+  <div class="pop-in">
+    <button class="glass back" type="button" data-close><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="lbl">Chiudi</span></button>
+    <h3 id="t-modulo">Modulo non disponibile</h3>
+    <p>Vista la vicinanza all'evento non è possibile compilare il modulo.</p>
+    <p>Per informazioni sugli spazi puoi scriverci su WhatsApp al 348&nbsp;963&nbsp;7914 oppure via email a <a href="mailto:info@castellosangineto.com?subject=Esposizione%20Mercatini%20di%20Natale%202026">info@castellosangineto.com</a>.</p>
+    <a class="glass wa" href="https://wa.me/393489637914?text=Ciao%2C%20vorrei%20informazioni%20sugli%20spazi%20per%20esporre%20ai%20Mercatini%20di%20Natale." target="_blank" rel="noopener"><span class="txt"><span class="lbl">Scrivici su WhatsApp</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a>
   </div>
 </div>
 
